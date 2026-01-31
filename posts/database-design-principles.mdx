@@ -1,0 +1,142 @@
+---
+title: 'Database Design Principles for Scalable Applications'
+date: '2024-03-10'
+author: 'Patricia Martin'
+tags: ['Database', 'SQL', 'Design']
+excerpt: 'Learn essential database design principles to build scalable, efficient data models for your applications.'
+coverImage: '/images/database-cover.jpg'
+---
+
+## Database Design Fundamentals
+
+Good database design is crucial for application performance, maintainability, and scalability.
+
+## Normalization
+
+Organize data to reduce redundancy:
+
+### First Normal Form (1NF)
+- Atomic values (no lists in columns)
+- Each record is unique
+
+### Second Normal Form (2NF)
+- Meet 1NF requirements
+- No partial dependencies
+
+### Third Normal Form (3NF)
+- Meet 2NF requirements
+- No transitive dependencies
+
+Example:
+
+```sql
+-- Not normalized
+CREATE TABLE orders (
+  id INT PRIMARY KEY,
+  customer_name VARCHAR(100),
+  customer_email VARCHAR(100),
+  products TEXT, -- Bad: comma-separated list
+  total DECIMAL(10,2)
+);
+
+-- Normalized
+CREATE TABLE customers (
+  id INT PRIMARY KEY,
+  name VARCHAR(100),
+  email VARCHAR(100) UNIQUE
+);
+
+CREATE TABLE orders (
+  id INT PRIMARY KEY,
+  customer_id INT,
+  total DECIMAL(10,2),
+  FOREIGN KEY (customer_id) REFERENCES customers(id)
+);
+
+CREATE TABLE order_items (
+  id INT PRIMARY KEY,
+  order_id INT,
+  product_id INT,
+  quantity INT,
+  price DECIMAL(10,2),
+  FOREIGN KEY (order_id) REFERENCES orders(id),
+  FOREIGN KEY (product_id) REFERENCES products(id)
+);
+```
+
+## Indexes
+
+Improve query performance with strategic indexing:
+
+```sql
+-- Primary key (automatically indexed)
+CREATE TABLE users (
+  id INT PRIMARY KEY,
+  email VARCHAR(100) UNIQUE,
+  name VARCHAR(100)
+);
+
+-- Add index for frequent queries
+CREATE INDEX idx_users_email ON users(email);
+
+-- Composite index for multiple columns
+CREATE INDEX idx_orders_customer_date 
+ON orders(customer_id, created_at);
+```
+
+## Relationships
+
+Define clear relationships:
+
+```sql
+-- One-to-Many
+CREATE TABLE authors (
+  id INT PRIMARY KEY,
+  name VARCHAR(100)
+);
+
+CREATE TABLE books (
+  id INT PRIMARY KEY,
+  title VARCHAR(200),
+  author_id INT,
+  FOREIGN KEY (author_id) REFERENCES authors(id)
+);
+
+-- Many-to-Many
+CREATE TABLE books_tags (
+  book_id INT,
+  tag_id INT,
+  PRIMARY KEY (book_id, tag_id),
+  FOREIGN KEY (book_id) REFERENCES books(id),
+  FOREIGN KEY (tag_id) REFERENCES tags(id)
+);
+```
+
+## Query Optimization
+
+Write efficient queries:
+
+```sql
+-- Use specific columns instead of *
+SELECT id, name, email FROM users WHERE active = true;
+
+-- Use indexes effectively
+SELECT * FROM orders WHERE customer_id = 123;
+
+-- Avoid N+1 queries with joins
+SELECT o.*, c.name 
+FROM orders o
+JOIN customers c ON o.customer_id = c.id
+WHERE o.status = 'pending';
+```
+
+## Best Practices
+
+1. **Use appropriate data types**
+2. **Add constraints** (NOT NULL, UNIQUE, CHECK)
+3. **Implement soft deletes** when needed
+4. **Version your schema** with migrations
+5. **Regular backups**
+6. **Monitor query performance**
+
+Solid database design sets the foundation for a successful application.

@@ -1,0 +1,87 @@
+﻿
+> blog-platform@0.1.0 lint
+> eslint
+
+
+C:\Users\nnssp\Desktop\blog-platform\jest.config.js
+  1:18  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+
+C:\Users\nnssp\Desktop\blog-platform\next.config.ts
+  3:28  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+
+C:\Users\nnssp\Desktop\blog-platform\scripts\generate-rss.js
+  1:12  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  2:14  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  3:16  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+
+C:\Users\nnssp\Desktop\blog-platform\scripts\generate-sitemap.js
+  1:12  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  2:14  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  3:16  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+
+C:\Users\nnssp\Desktop\blog-platform\src\components\MDXComponents.tsx
+   4:18  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   8:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  11:18  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  21:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  24:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  27:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  30:16  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  33:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  36:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  39:17  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  42:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  45:16  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  48:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\nnssp\Desktop\blog-platform\src\components\ThemeToggle.tsx
+  11:9  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\nnssp\Desktop\blog-platform\src\components\ThemeToggle.tsx:11:9
+   9 |
+  10 |     useEffect(() => {
+> 11 |         setMounted(true);
+     |         ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  12 |     }, []);
+  13 |
+  14 |     if (!mounted) {  react-hooks/set-state-in-effect
+
+C:\Users\nnssp\Desktop\blog-platform\src\context\ThemeContext.tsx
+  17:9  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\nnssp\Desktop\blog-platform\src\context\ThemeContext.tsx:17:9
+  15 |
+  16 |     useEffect(() => {
+> 17 |         setMounted(true);
+     |         ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  18 |         // Get theme from localStorage or system preference
+  19 |         const stored = localStorage.getItem('theme') as Theme;
+  20 |         const systemPreference = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';  react-hooks/set-state-in-effect
+
+C:\Users\nnssp\Desktop\blog-platform\src\lib\posts.ts
+  38:21  warning  'content' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\nnssp\Desktop\blog-platform\src\pages\404.tsx
+  21:39  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  21:60  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+C:\Users\nnssp\Desktop\blog-platform\src\pages\index.tsx
+  37:25  error  Do not use an `<a>` element to navigate to `/blog/`. Use `<Link />` from `next/link` instead. See: https://nextjs.org/docs/messages/no-html-link-for-pages  @next/next/no-html-link-for-pages
+
+C:\Users\nnssp\Desktop\blog-platform\src\pages\posts\[slug].tsx
+  102:21  error  Do not use an `<a>` element to navigate to `/blog/`. Use `<Link />` from `next/link` instead. See: https://nextjs.org/docs/messages/no-html-link-for-pages  @next/next/no-html-link-for-pages
+
+Γ£û 28 problems (27 errors, 1 warning)
+

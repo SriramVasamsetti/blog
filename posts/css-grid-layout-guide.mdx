@@ -1,0 +1,113 @@
+---
+title: 'CSS Grid Layout: A Complete Guide'
+date: '2024-03-01'
+author: 'Maria Garcia'
+tags: ['CSS', 'Grid', 'Layout']
+excerpt: 'Master CSS Grid and create complex, responsive layouts with ease using this powerful layout system.'
+coverImage: '/images/css-grid-cover.jpg'
+---
+
+## Introduction to CSS Grid
+
+CSS Grid is a two-dimensional layout system perfect for creating complex layouts. Unlike Flexbox (one-dimensional), Grid handles both rows and columns simultaneously.
+
+## Basic Grid
+
+Create a simple grid:
+
+```css
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 100px 200px;
+  gap: 20px;
+}
+```
+
+```html
+<div class="container">
+  <div>Item 1</div>
+  <div>Item 2</div>
+  <div>Item 3</div>
+  <div>Item 4</div>
+  <div>Item 5</div>
+  <div>Item 6</div>
+</div>
+```
+
+## Grid Areas
+
+Use named areas for intuitive layouts:
+
+```css
+.layout {
+  display: grid;
+  grid-template-areas:
+    "header header header"
+    "sidebar content content"
+    "footer footer footer";
+  grid-template-rows: 60px 1fr 60px;
+  grid-template-columns: 200px 1fr 1fr;
+  gap: 10px;
+  height: 100vh;
+}
+
+.header { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.content { grid-area: content; }
+.footer { grid-area: footer; }
+```
+
+## Responsive Grids
+
+Auto-fit and minmax for responsive layouts:
+
+```css
+.responsive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+```
+
+## Alignment
+
+Control item alignment:
+
+```css
+.grid {
+  display: grid;
+  justify-items: center; /* horizontal */
+  align-items: center;   /* vertical */
+  place-items: center;   /* both */
+}
+
+.item {
+  justify-self: end;
+  align-self: start;
+}
+```
+
+## Advanced Patterns
+
+### Card Grid
+
+```css
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+```
+
+### Holy Grail Layout
+
+```css
+.holy-grail {
+  display: grid;
+  grid-template: auto 1fr auto / auto 1fr auto;
+  min-height: 100vh;
+}
+```
+
+CSS Grid revolutionizes web layout design, making complex structures simple to implement.

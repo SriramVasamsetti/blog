@@ -1,0 +1,67 @@
+import { GetStaticProps } from 'next';
+import Head from 'next/head';
+import PostCard from '@/components/PostCard';
+import Pagination from '@/components/Pagination';
+import { getPostsByPage } from '@/lib/posts';
+import { PostMeta } from '@/types/post';
+
+interface BlogIndexProps {
+    posts: PostMeta[];
+    totalPages: number;
+    currentPage: number;
+}
+
+export default function BlogIndex({ posts, totalPages, currentPage }: BlogIndexProps) {
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+
+    return (
+        <>
+            <Head>
+                <title>Blog | Premium Dev Blog</title>
+                <meta name="description" content="Explore all our blog posts on web development, programming, and technology" />
+                <meta property="og:url" content={`${siteUrl}/blog`} />
+                <meta property="og:title" content="Blog | Premium Dev Blog" />
+                <meta property="og:description" content="Explore all our blog posts" />
+            </Head>
+
+            <div className="max-w-7xl mx-auto">
+                <header className="mb-12">
+                    <h1 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-gray-100">
+                        All Blog Posts
+                    </h1>
+                    <p className="text-lg text-gray-600 dark:text-gray-400">
+                        Page {currentPage} of {totalPages}
+                    </p>
+                </header>
+
+                <div data-testid="post-list" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {posts.map((post) => (
+                        <PostCard
+                            key={post.slug}
+                            post={post}
+                            testId={`post-card-${post.slug}`}
+                        />
+                    ))}
+                </div>
+
+                <Pagination
+                    currentPage={currentPage}
+                    totalPages={totalPages}
+                    basePath="/blog"
+                />
+            </div>
+        </>
+    );
+}
+
+export const getStaticProps: GetStaticProps = async () => {
+    const { posts, totalPages, currentPage } = getPostsByPage(1, 10);
+
+    return {
+        props: {
+            posts,
+            totalPages,
+            currentPage,
+        },
+    };
+}

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Premium Dev Blog</title>
+    <link>http://localhost:3000</link>
+    <description>A high-performance, SEO-optimized blog platform</description>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 30 Jan 2026 13:42:28 GMT</lastBuildDate>
+    <atom:link href="http://localhost:3000/rss.xml" rel="self" type="application/rss+xml"/>
+        <item>
+      <title>Database Design Principles for Scalable Applications</title>
+      <link>http://localhost:3000/posts/database-design-principles</link>
+      <description>Learn essential database design principles to build scalable, efficient data models for your applications.</description>
+      <author>Patricia Martin</author>
+      <pubDate>Sun, 10 Mar 2024 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">http://localhost:3000/posts/database-design-principles</guid>
+    </item>
+    <item>
+      <title>Authentication with JWT: Best Practices</title>
+      <link>http://localhost:3000/posts/jwt-authentication-best-practices</link>
+      <description>Implement secure authentication in your applications using JSON Web Tokens (JWT) with these proven practices.</description>
+      <author>Kevin Zhang</author>
+      <pubDate>Tue, 05 Mar 2024 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">http://localhost:3000/posts/jwt-authentication-best-practices</guid>
+    </item>
+    <item>
+      <title>CSS Grid Layout: A Complete Guide</title>
+      <link>http://localhost:3000/posts/css-grid-layout-guide</link>
+      <description>Master CSS Grid and create complex, responsive layouts with ease using this powerful layout system.</description>
+      <author>Maria Garcia</author>
+      <pubDate>Fri, 01 Mar 2024 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">http://localhost:3000/posts/css-grid-layout-guide</guid>
+    </item>
+    <item>
+      <title>Building RESTful APIs with Node.js and Express</title>
+      <link>http://localhost:3000/posts/building-rest-apis-nodejs</link>
+      <description>Create robust and scalable REST APIs using Node.js and Express framework with modern best practices.</description>
+      <author>Tom Anderson</author>
+      <pubDate>Sun, 25 Feb 2024 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">http://localhost:3000/posts/building-rest-apis-nodejs</guid>
+    </item>
+    <item>
+      <title>Git Workflow Best Practices for Teams</title>
+      <link>http://localhost:3000/posts/git-workflow-best-practices</link>
+      <description>Learn effective Git workflows and best practices to improve team collaboration and code quality.</description>
+      <author>Jennifer Lee</author>
+      <pubDate>Tue, 20 Feb 2024 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">http://localhost:3000/posts/git-workflow-best-practices</guid>
+    </item>
+    <item>
+      <title>Modern JavaScript Async Patterns</title>
+      <link>http://localhost:3000/posts/javascript-async-patterns</link>
+      <description>Master asynchronous JavaScript with promises, async/await, and modern patterns for handling concurrent operations.</description>
+      <author>Ryan Cooper</author>
+      <pubDate>Thu, 15 Feb 2024 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">http://localhost:3000/posts/javascript-async-patterns</guid>
+    </item>
+    <item>
+      <title>Web Performance Optimization: Speed Up Your Site</title>
+      <link>http://localhost:3000/posts/web-performance-optimization</link>
+      <description>Discover proven techniques to optimize your website performance and deliver lightning-fast user experiences.</description>
+      <author>Lisa Wang</author>
+      <pubDate>Sat, 10 Feb 2024 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">http://localhost:3000/posts/web-performance-optimization</guid>
+    </item>
+    <item>
+      <title>Docker for Developers: A Practical Guide</title>
+      <link>http://localhost:3000/posts/docker-for-developers</link>
+      <description>Learn how to use Docker to containerize your applications and ensure consistent development environments.</description>
+      <author>Alex Martinez</author>
+      <pubDate>Mon, 05 Feb 2024 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">http://localhost:3000/posts/docker-for-developers</guid>
+    </item>
+    <item>
+      <title>Tailwind CSS Best Practices for Production</title>
+      <link>http://localhost:3000/posts/tailwind-css-best-practices</link>
+      <description>Learn how to use Tailwind CSS effectively in production applications with these proven best practices.</description>
+      <author>David Park</author>
+      <pubDate>Thu, 01 Feb 2024 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">http://localhost:3000/posts/tailwind-css-best-practices</guid>
+    </item>
+    <item>
+      <title>React Hooks Explained: A Complete Guide</title>
+      <link>http://localhost:3000/posts/react-hooks-explained</link>
+      <description>Master React Hooks and learn how to build functional components with state and side effects.</description>
+      <author>Emma Rodriguez</author>
+      <pubDate>Thu, 25 Jan 2024 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">http://localhost:3000/posts/react-hooks-explained</guid>
+    </item>
+    <item>
+      <title>Mastering TypeScript: From Basics to Advanced</title>
+      <link>http://localhost:3000/posts/mastering-typescript</link>
+      <description>Dive deep into TypeScript and learn how to write type-safe, maintainable code for your applications.</description>
+      <author>Michael Chen</author>
+      <pubDate>Sat, 20 Jan 2024 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">http://localhost:3000/posts/mastering-typescript</guid>
+    </item>
+    <item>
+      <title>Getting Started with Next.js: A Comprehensive Guide</title>
+      <link>http://localhost:3000/posts/getting-started-with-nextjs</link>
+      <description>Learn the fundamentals of Next.js and why it has become the go-to framework for modern React applications.</description>
+      <author>Sarah Johnson</author>
+      <pubDate>Mon, 15 Jan 2024 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">http://localhost:3000/posts/getting-started-with-nextjs</guid>
+    </item>
+  </channel>
+</rss>

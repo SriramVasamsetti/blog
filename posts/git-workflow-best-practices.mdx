@@ -1,0 +1,124 @@
+---
+title: 'Git Workflow Best Practices for Teams'
+date: '2024-02-20'
+author: 'Jennifer Lee'
+tags: ['Git', 'Version Control', 'Development']
+excerpt: 'Learn effective Git workflows and best practices to improve team collaboration and code quality.'
+coverImage: '/images/git-cover.jpg'
+---
+
+## Version Control Essentials
+
+Git is the most widely used version control system. Mastering it is crucial for professional development.
+
+## Branching Strategy
+
+Adopt a clear branching model:
+
+```bash
+# Feature branches
+git checkout -b feature/user-authentication
+
+# Bug fixes
+git checkout -b fix/login-error
+
+# Releases
+git checkout -b release/v1.2.0
+```
+
+## Commit Messages
+
+Write meaningful commit messages:
+
+```bash
+# Good
+git commit -m "feat: add user authentication with JWT"
+
+# Bad
+git commit -m "updated stuff"
+```
+
+Follow the convention:
+- `feat`: New feature
+- `fix`: Bug fix
+- `docs`: Documentation
+- `refactor`: Code refactoring
+- `test`: Adding tests
+
+## Pull Requests
+
+Best practices for PRs:
+
+1. **Keep them small**: Easier to review
+2. **Write descriptive titles**: Explain the change
+3. **Add context**: Why the change was made
+4. **Link issues**: Reference related tickets
+5. **Request reviews**: Get feedback early
+
+## Merge vs Rebase
+
+### Merge
+```bash
+git checkout main
+git merge feature/new-feature
+```
+
+Preserves complete history but creates merge commits.
+
+### Rebase
+```bash
+git checkout feature/new-feature
+git rebase main
+```
+
+Creates linear history but rewrites commits.
+
+## Useful Commands
+
+```bash
+# View commit history
+git log --oneline --graph
+
+# Stash changes
+git stash save "work in progress"
+
+# Interactive rebase
+git rebase -i HEAD~3
+
+# Cherry-pick commits
+git cherry-pick <commit-hash>
+
+# Undo last commit (keep changes)
+git reset --soft HEAD~1
+```
+
+## Conflict Resolution
+
+When conflicts occur:
+
+```bash
+# Pull latest changes
+git pull origin main
+
+# Resolve conflicts in files
+# Remove conflict markers: <<<<, ====, >>>>
+
+# Stage resolved files
+git add .
+
+# Complete the merge
+git commit
+```
+
+## Hooks for Automation
+
+Use Git hooks to enforce standards:
+
+```bash
+# .git/hooks/pre-commit
+#!/bin/sh
+npm run lint
+npm run test
+```
+
+Effective Git workflows improve code quality and team productivity.

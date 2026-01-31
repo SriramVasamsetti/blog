@@ -1,0 +1,128 @@
+---
+title: 'Authentication with JWT: Best Practices'
+date: '2024-03-05'
+author: 'Kevin Zhang'
+tags: ['Security', 'Authentication', 'JWT']
+excerpt: 'Implement secure authentication in your applications using JSON Web Tokens (JWT) with these proven practices.'
+coverImage: '/images/jwt-cover.jpg'
+---
+
+## What is JWT?
+
+JSON Web Token (JWT) is a compact, URL-safe means of representing claims between two parties. It's widely used for authentication and information exchange.
+
+## JWT Structure
+
+A JWT consists of three parts:
+
+1. **Header**: Token type and hashing algorithm
+2. **Payload**: Claims (user data)
+3. **Signature**: Verification signature
+
+```javascript
+// Example JWT
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ
+.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
+```
+
+## Generating JWTs
+
+Use the `jsonwebtoken` library:
+
+```javascript
+const jwt = require('jsonwebtoken')
+
+function generateToken(user) {
+  const payload = {
+    userId: user.id,
+    email: user.email,
+    role: user.role
+  }
+  
+  return jwt.sign(payload, process.env.JWT_SECRET, {
+    expiresIn: '7d'
+  })
+}
+```
+
+## Verifying JWTs
+
+Middleware for token verification:
+
+```javascript
+function authenticateToken(req, res, next) {
+  const authHeader = req.headers['authorization']
+  const token = authHeader && authHeader.split(' ')[1]
+  
+  if (!token) {
+    return res.status(401).json({ error: 'No token provided' })
+  }
+  
+  jwt.verify(token, process.env.JWT_SECRET, (err, user) => {
+    if (err) {
+      return res.status(403).json({ error: 'Invalid token' })
+    }
+    req.user = user
+    next()
+  })
+}
+```
+
+## Refresh Tokens
+
+Implement token refresh for better security:
+
+```javascript
+function generateRefreshToken(user) {
+  return jwt.sign(
+    { userId: user.id },
+    process.env.REFRESH_TOKEN_SECRET,
+    { expiresIn: '30d' }
+  )
+}
+
+app.post('/api/refresh', (req, res) => {
+  const { refreshToken } = req.body
+  
+  if (!refreshToken) {
+    return res.status(401).json({ error: 'No refresh token' })
+  }
+  
+  jwt.verify(refreshToken, process.env.REFRESH_TOKEN_SECRET, (err, user) => {
+    if (err) return res.sendStatus(403)
+    
+    const accessToken = generateToken(user)
+    res.json({ accessToken })
+  })
+})
+```
+
+## Best Practices
+
+1. **Use HTTPS**: Always transmit tokens over HTTPS
+2. **Short expiration**: Keep access tokens short-lived (15-30 min)
+3. **Secure storage**: Store in httpOnly cookies or memory
+4. **Validate data**: Always validate user data from tokens
+5. **Rotate secrets**: Regularly rotate signing secrets
+
+## Security Considerations
+
+**Don't store sensitive data** in JWT payloads - they're base64 encoded, not encrypted!
+
+```javascript
+// Bad - sensitive data in JWT
+const payload = {
+  userId: user.id,
+  password: user.password, // NEVER!
+  ssn: user.ssn  // NEVER!
+}
+
+// Good - minimal, non-sensitive data
+const payload = {
+  userId: user.id,
+  role: user.role
+}
+```
+
+JWT provides a stateless authentication mechanism perfect for modern web applications when implemented correctly.

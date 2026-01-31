@@ -1,0 +1,111 @@
+---
+title: 'Building RESTful APIs with Node.js and Express'
+date: '2024-02-25'
+author: 'Tom Anderson'
+tags: ['Node.js', 'Express', 'API']
+excerpt: 'Create robust and scalable REST APIs using Node.js and Express framework with modern best practices.'
+coverImage: '/images/nodejs-api-cover.jpg'
+---
+
+## Introduction to Express
+
+Express is a minimal and flexible Node.js web application framework that provides a robust set of features for building APIs.
+
+## Setting Up
+
+Install Express and create your first server:
+
+```bash
+npm init -y
+npm install express
+```
+
+```javascript
+const express = require('express')
+const app = express()
+const port = 3000
+
+app.use(express.json())
+
+app.listen(port, () => {
+  console.log(`Server running on port ${port}`)
+})
+```
+
+## Creating Routes
+
+Define RESTful endpoints:
+
+```javascript
+// GET all users
+app.get('/api/users', async (req, res) => {
+  const users = await User.find()
+  res.json(users)
+})
+
+// GET user by ID
+app.get('/api/users/:id', async (req, res) => {
+  const user = await User.findById(req.params.id)
+  if (!user) return res.status(404).json({ error: 'User not found' })
+  res.json(user)
+})
+
+// POST create user
+app.post('/api/users', async (req, res) => {
+  const user = new User(req.body)
+  await user.save()
+  res.status(201).json(user)
+})
+
+// PUT update user
+app.put('/api/users/:id', async (req, res) => {
+  const user = await User.findByIdAndUpdate(req.params.id, req.body, { new: true })
+  res.json(user)
+})
+
+// DELETE user
+app.delete('/api/users/:id', async (req, res) => {
+  await User.findByIdAndDelete(req.params.id)
+  res.status(204).send()
+})
+```
+
+## Middleware
+
+Use middleware for common tasks:
+
+```javascript
+// Logging middleware
+app.use((req, res, next) => {
+  console.log(`${req.method} ${req.url}`)
+  next()
+})
+
+// Error handling middleware
+app.use((err, req, res, next) => {
+  console.error(err.stack)
+  res.status(500).json({ error: 'Something went wrong!' })
+})
+```
+
+## Validation
+
+Validate request data:
+
+```javascript
+const { body, validationResult } = require('express-validator')
+
+app.post('/api/users',
+  body('email').isEmail(),
+  body('name').isLength({ min: 2 }),
+  (req, res) => {
+    const errors = validationResult(req)
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ errors: errors.array() })
+    }
+    // Create user...
+  }
+)
+```
+
+Express makes API development straightforward and maintainable.

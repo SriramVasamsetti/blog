@@ -1,0 +1,102 @@
+---
+title: 'Web Performance Optimization: Speed Up Your Site'
+date: '2024-02-10'
+author: 'Lisa Wang'
+tags: ['Performance', 'Web Development', 'Optimization']
+excerpt: 'Discover proven techniques to optimize your website performance and deliver lightning-fast user experiences.'
+coverImage: '/images/performance-cover.jpg'
+---
+
+## Why Performance Matters
+
+Website performance directly impacts:
+
+- **User Experience**: Faster sites keep users engaged
+- **SEO Rankings**: Google prioritizes fast-loading pages
+- **Conversion Rates**: Every 100ms delay can reduce conversions
+- **Mobile Users**: Critical for users on slow connections
+
+## Core Web Vitals
+
+Focus on these metrics:
+
+1. **LCP (Largest Contentful Paint)**: Loading performance
+2. **FID (First Input Delay)**: Interactivity
+3. **CLS (Cumulative Layout Shift)**: Visual stability
+
+## Image Optimization
+
+Images often account for most page weight:
+
+```javascript
+// Use next/image for automatic optimization
+import Image from 'next/image'
+
+function Hero() {
+  return (
+    <Image
+      src="/hero.jpg"
+      alt="Hero image"
+      width={1200}
+      height={600}
+      priority
+    />
+  )
+}
+```
+
+## Code Splitting
+
+Load only what's needed:
+
+```javascript
+import dynamic from 'next/dynamic'
+
+const DynamicComponent = dynamic(() => import('./HeavyComponent'), {
+  loading: () => <p>Loading...</p>
+})
+```
+
+## Caching Strategies
+
+Implement effective caching:
+
+```javascript
+// next.config.js
+module.exports = {
+  async headers() {
+    return [
+      {
+        source: '/images/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable'
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+## Performance Checklist
+
+- [ ] Optimize images (WebP, lazy loading)
+- [ ] Minimize JavaScript bundles
+- [ ] Enable compression (gzip, brotli)
+- [ ] Use CDN for static assets
+- [ ] Implement service workers
+- [ ] Reduce third-party scripts
+- [ ] Enable HTTP/2 or HTTP/3
+- [ ] Optimize fonts loading
+
+## Measuring Performance
+
+Use these tools:
+
+- **Lighthouse**: Comprehensive audits
+- **WebPageTest**: Detailed analysis
+- **Chrome DevTools**: Real-time profiling
+
+Remember: performance is not a one-time task but an ongoing process of measurement and improvement.

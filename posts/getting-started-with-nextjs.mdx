@@ -1,0 +1,59 @@
+---
+title: 'Getting Started with Next.js: A Comprehensive Guide'
+date: '2024-01-15'
+author: 'Sarah Johnson'
+tags: ['Next.js', 'React', 'Web Development']
+excerpt: 'Learn the fundamentals of Next.js and why it has become the go-to framework for modern React applications.'
+coverImage: '/images/nextjs-cover.jpg'
+---
+
+## Introduction to Next.js
+
+Next.js has revolutionized the way we build React applications. Created by Vercel, it provides a powerful framework that combines the best of server-side rendering, static site generation, and client-side rendering.
+
+## Why Choose Next.js?
+
+Next.js offers several compelling advantages:
+
+- **Performance**: Built-in optimizations for images, fonts, and scripts
+- **SEO**: Server-side rendering improves search engine visibility
+- **Developer Experience**: Hot reloading and intuitive file-based routing
+- **Flexibility**: Choose between SSR, SSG, or ISR per page
+
+## Getting Started
+
+Installing Next.js is straightforward:
+
+```bash
+npx create-next-app@latest my-app
+cd my-app
+npm run dev
+```
+
+## Core Concepts
+
+### File-Based Routing
+
+Next.js uses the file system for routing. Create a file in the `pages` directory, and it automatically becomes a route:
+
+```javascript
+// pages/about.js
+export default function About() {
+  return <h1>About Page</h1>
+}
+```
+
+### Static Site Generation
+
+Use `getStaticProps` to fetch data at build time:
+
+```javascript
+export async function getStaticProps() {
+  const data = await fetchData()
+  return { props: { data } }
+}
+```
+
+## Conclusion
+
+Next.js provides an excellent foundation for building modern web applications. Its flexibility and performance optimizations make it ideal for projects of any size.

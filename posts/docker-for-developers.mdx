@@ -1,0 +1,109 @@
+---
+title: 'Docker for Developers: A Practical Guide'
+date: '2024-02-05'
+author: 'Alex Martinez'
+tags: ['Docker', 'DevOps', 'Containers']
+excerpt: 'Learn how to use Docker to containerize your applications and ensure consistent development environments.'
+coverImage: '/images/docker-cover.jpg'
+---
+
+## What is Docker?
+
+Docker is a platform for developing, shipping, and running applications in **containers**. Containers package your application with all its dependencies, ensuring it runs consistently across different environments.
+
+## Why Use Docker?
+
+Key benefits include:
+
+- **Consistency**: Same environment from dev to production
+- **Isolation**: Applications run independently
+- **Portability**: Run anywhere Docker is installed
+- **Efficiency**: Lightweight compared to virtual machines
+
+## Basic Dockerfile
+
+Here's a simple Dockerfile for a Node.js app:
+
+```dockerfile
+FROM node:18-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm install
+
+COPY . .
+
+EXPOSE 3000
+CMD ["npm", "start"]
+```
+
+## Docker Compose
+
+Manage multi-container applications with `docker-compose.yml`:
+
+```yaml
+version: '3.8'
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./data:/app/data
+```
+
+## Common Commands
+
+Essential Docker commands:
+
+```bash
+# Build an image
+docker build -t myapp .
+
+# Run a container
+docker run -p 3000:3000 myapp
+
+# List running containers
+docker ps
+
+# Stop a container
+docker stop <container-id>
+
+# Remove unused images
+docker image prune
+```
+
+## Best Practices
+
+1. Use **official base images**
+2. Minimize layer count
+3. Use `.dockerignore` to exclude files
+4. Don't run as root user
+5. Use multi-stage builds for smaller images
+
+## Multi-Stage Builds
+
+Reduce image size with multi-stage builds:
+
+```dockerfile
+# Build stage
+FROM node:18-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+RUN npm run build
+
+# Production stage
+FROM node:18-alpine
+WORKDIR /app
+COPY --from=builder /app/dist ./dist
+COPY package*.json ./
+RUN npm install --production
+CMD ["node", "dist/index.js"]
+```
+
+Docker has become an essential tool in modern software development, streamlining deployment and ensuring consistency.

@@ -1,0 +1,92 @@
+---
+title: 'Tailwind CSS Best Practices for Production'
+date: '2024-02-01'
+author: 'David Park'
+tags: ['CSS', 'Tailwind', 'Design']
+excerpt: 'Learn how to use Tailwind CSS effectively in production applications with these proven best practices.'
+coverImage: '/images/tailwind-cover.jpg'
+---
+
+## Why Tailwind CSS?
+
+Tailwind CSS is a **utility-first** CSS framework that has gained massive popularity. Instead of pre-designed components, it provides low-level utility classes that let you build custom designs.
+
+## Configuration
+
+Start with a well-organized `tailwind.config.js`:
+
+```javascript
+module.exports = {
+  content: ['./src/**/*.{js,jsx,ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        primary: {
+          50: '#f0f9ff',
+          500: '#3b82f6',
+          900: '#1e3a8a',
+        }
+      }
+    }
+  },
+  plugins: []
+}
+```
+
+## Component Patterns
+
+Extract repeated patterns into components:
+
+```jsx
+function Button({ children, variant = 'primary' }) {
+  const baseClasses = 'px-4 py-2 rounded-lg font-medium'
+  const variants = {
+    primary: 'bg-blue-600 text-white hover:bg-blue-700',
+    secondary: 'bg-gray-200 text-gray-800 hover:bg-gray-300'
+  }
+  
+  return (
+    <button className={`${baseClasses} ${variants[variant]}`}>
+      {children}
+    </button>
+  )
+}
+```
+
+## Responsive Design
+
+Tailwind makes responsive design simple:
+
+```html
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+  <!-- Content -->
+</div>
+```
+
+## Dark Mode
+
+Enable dark mode in your config:
+
+```javascript
+module.exports = {
+  darkMode: 'class',
+  // ...
+}
+```
+
+Then use the `dark:` prefix:
+
+```html
+<div className="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+  Content
+</div>
+```
+
+## Performance Tips
+
+1. **Purge unused styles** in production
+2. Use `@apply` sparingly
+3. Leverage JIT mode for faster builds
+4. Extract common patterns
+
+Tailwind CSS empowers developers to build beautiful, responsive interfaces quickly and efficiently.

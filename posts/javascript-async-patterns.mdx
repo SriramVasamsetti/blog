@@ -1,0 +1,121 @@
+---
+title: 'Modern JavaScript Async Patterns'
+date: '2024-02-15'
+author: 'Ryan Cooper'
+tags: ['JavaScript', 'Async', 'Promises']
+excerpt: 'Master asynchronous JavaScript with promises, async/await, and modern patterns for handling concurrent operations.'
+coverImage: '/images/async-cover.jpg'
+---
+
+## Understanding Async JavaScript
+
+JavaScript is **single-threaded**, but asynchronous operations allow it to handle multiple tasks without blocking the main thread.
+
+## Promises
+
+Promises represent eventual completion of an async operation:
+
+```javascript
+function fetchUser(id) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (id > 0) {
+        resolve({ id, name: 'John' })
+      } else {
+        reject(new Error('Invalid ID'))
+      }
+    }, 1000)
+  })
+}
+
+fetchUser(1)
+  .then(user => console.log(user))
+  .catch(error => console.error(error))
+```
+
+## Async/Await
+
+Modern syntax for handling promises:
+
+```javascript
+async function getUser(id) {
+  try {
+    const user = await fetchUser(id)
+    console.log(user)
+    return user
+  } catch (error) {
+    console.error('Failed to fetch user:', error)
+  }
+}
+```
+
+## Parallel Execution
+
+Run multiple async operations concurrently:
+
+```javascript
+async function fetchAllData() {
+  const [users, posts, comments] = await Promise.all([
+    fetchUsers(),
+    fetchPosts(),
+    fetchComments()
+  ])
+  
+  return { users, posts, comments }
+}
+```
+
+## Error Handling
+
+Robust error handling patterns:
+
+```javascript
+async function safeApiCall(url) {
+  try {
+    const response = await fetch(url)
+    
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`)
+    }
+    
+    return await response.json()
+  } catch (error) {
+    console.error('API call failed:', error)
+    return null
+  }
+}
+```
+
+## Race Conditions
+
+Handle the first completed promise:
+
+```javascript
+async function fetchWithTimeout(url, timeout = 5000) {
+  return Promise.race([
+    fetch(url),
+    new Promise((_, reject) =>
+      setTimeout(() => reject(new Error('Timeout')), timeout)
+    )
+  ])
+}
+```
+
+## Advanced Patterns
+
+### Retry Logic
+
+```javascript
+async function fetchWithRetry(url, retries = 3) {
+  for (let i = 0; i < retries; i++) {
+    try {
+      return await fetch(url)
+    } catch (error) {
+      if (i === retries - 1) throw error
+      await new Promise(resolve => setTimeout(resolve, 1000 * (i + 1)))
+    }
+  }
+}
+```
+
+Mastering async patterns is essential for building responsive, efficient JavaScript applications.
